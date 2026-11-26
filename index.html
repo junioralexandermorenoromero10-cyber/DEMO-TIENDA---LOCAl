@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8fafc">
+    <meta name="description" content="Explora el catálogo y haz tu pedido fácil por WhatsApp.">
+    <title>Catálogo digital | Casa Nativa</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body id="top">
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Casa Nativa, inicio">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span id="store-name">Casa Nativa</span>
+      </a>
+      <a class="header-contact" href="#catalogo">Ver catálogo <span aria-hidden="true">↓</span></a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow" id="store-location">HECHO PARA TI · MEDELLÍN, COLOMBIA</p>
+          <h1 id="hero-title">Encuentra eso que <span>te encanta.</span></h1>
+          <p class="hero-description">Piezas que hacen especial cada día. Explora, elige y pídelo directamente por WhatsApp.</p>
+          <label class="search-box" for="product-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+            <input id="product-search" type="search" placeholder="¿Qué estás buscando?" autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=85" alt="">
+          <div class="hero-note"><span class="note-icon">✦</span><span>Nuevos favoritos<br><strong>para todos los días</strong></span></div>
+        </div>
+      </section>
+
+      <section class="benefits" aria-label="Beneficios de compra">
+        <p><span aria-hidden="true">⌁</span> Envíos a toda Colombia</p>
+        <span class="benefit-divider" aria-hidden="true"></span>
+        <p><span aria-hidden="true">✓</span> <span id="payment-copy">Pago contra entrega / Nequi / Bancolombia</span></p>
+      </section>
+
+      <section class="catalog section-wrap" id="catalogo" aria-labelledby="catalog-title">
+        <div class="catalog-heading">
+          <div>
+            <p class="eyebrow">SELECCIÓN DE TEMPORADA</p>
+            <h2 id="catalog-title">Lo mejor de la tienda</h2>
+          </div>
+          <p class="results-count" id="results-count" aria-live="polite"></p>
+        </div>
+        <nav class="filters" aria-label="Filtrar productos">
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Todos</button>
+          <button class="filter-button" type="button" data-filter="new" aria-pressed="false">Novedades</button>
+          <button class="filter-button" type="button" data-filter="bestseller" aria-pressed="false">Más vendidos</button>
+          <button class="filter-button" type="button" data-filter="promo" aria-pressed="false">Promociones</button>
+        </nav>
+        <div class="product-grid" id="product-grid"></div>
+        <p class="empty-state" id="empty-state" hidden>No encontramos productos. Prueba con otra búsqueda.</p>
+      </section>
+
+      <section class="shipping-note section-wrap" aria-label="Información de envíos">
+        <span class="shipping-icon" aria-hidden="true">✦</span>
+        <div>
+          <h2>Tu próximo favorito está más cerca</h2>
+          <p id="shipping-copy">Enviamos a toda Colombia. Escríbenos y coordinamos tu pedido.</p>
+        </div>
+        <a href="#catalogo" class="text-link">Explorar productos <span aria-hidden="true">→</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-brand" href="#top">Casa Nativa</a>
+      <p>Demo diseñada por <a href="https://wa.me/573134510500" target="_blank" rel="noopener noreferrer">NexoWeb JM Studios</a></p>
+    </footer>
+
+    <button class="cart-fab" id="open-cart" type="button" aria-haspopup="dialog" aria-controls="order-dialog">
+      <span class="cart-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 9H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+      </span>
+      <span class="cart-fab-label">Mi pedido <strong id="cart-count">0</strong></span>
+      <span class="cart-total" id="cart-total">$0</span>
+    </button>
+
+    <dialog class="order-dialog" id="order-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">CASI LISTO</p>
+          <h2 id="dialog-title">Tu pedido</h2>
+        </div>
+        <button class="icon-button" id="close-cart" type="button" aria-label="Cerrar pedido">×</button>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+      <p class="cart-empty" id="cart-empty">Aún no agregas productos. ¡Explora el catálogo!</p>
+      <div class="order-total"><span>Total estimado</span><strong id="dialog-total">$0</strong></div>
+      <form class="order-form" id="order-form">
+        <label>Tu nombre
+          <input name="name" type="text" placeholder="¿Cómo te llamas?" autocomplete="name" required>
+        </label>
+        <label>Ciudad y barrio
+          <input name="location" type="text" placeholder="Ej. Medellín, Laureles" autocomplete="address-level2" required>
+        </label>
+        <button class="whatsapp-button" id="whatsapp-button" type="submit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.6 8.6 0 0 1-12.7 7.6L3 20.5l1.3-4.6a8.6 8.6 0 1 1 16.2-4.2Z"></path><path d="M8.5 8.4c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4-.1.6.5 1 1.3 1.8 2.3 2.3.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .3-.2 1.2-.8 1.6-.5.4-1.1.6-1.8.4-.6-.1-1.4-.4-2.4-.9-1.3-.7-2.4-1.9-3.1-3-.4-.7-.7-1.5-.7-2.1 0-.7.4-1.4.7-1.8Z"></path></svg>
+          Consultar / Pedir por WhatsApp
+        </button>
+        <p class="form-note">Confirmaremos disponibilidad y envío contigo por WhatsApp.</p>
+      </form>
+    </dialog>
+  </body>
+</html>
